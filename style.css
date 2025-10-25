@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #ffe6f2;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.tela {
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+img {
+  width: 200px;
+  height: auto;
+  margin-bottom: 20px;
+}
+
+h2 {
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+}
+
+.botoes {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  height: 100px;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+#btn-sim {
+  background-color: #ff1493;
+  color: white;
+  z-index: 2;
+  position: relative;
+}
+
+#btn-nao {
+  background-color: #444;
+  color: white;
+  z-index: 1;
+  position: relative;
+}
+
+/* Crescendo */
+.crescendo #btn-sim {
+  z-index: 10;
+  transition: transform 0.4s ease;
+}
+
+.crescendo #btn-nao {
+  transform: translateY(60px);
+}
+
+/* Sim muito grande */
+#btn-sim.grande {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(3.5);
+  z-index: 10;
+}
+
+#btn-nao.sumir {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tela Final */
+.comemoracao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.felizes {
+  width: 90%;
+}
+
+#btn-voltar {
+  margin-top: 20px;
+  background-color: #ff69b4;
+  color: white;
+  font-size: 1.1rem;
+}
+
+/* Corações */
+#coroacoes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.coracao {
+  position: absolute;
+  color: #ff1493;
+  font-size: 1.8rem;
+  animation: subir 4s linear forwards;
+}
+
+@keyframes subir {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+  img {
+    width: 90%;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  #btn-sim.grande {
+    transform: translate(-50%, -50%) scale(3);
+  }
+}
